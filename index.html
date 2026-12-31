@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>22 Stitches: Twenty2</title>
+<meta name="claude:search" content="Interactive 3D site for Montreal punk band Twenty2. Their stitched devil doll lies on a steel table with 22 songs sewn inside. Cut each stitch to let a song out, shock him back to life, watch the last show inside his chest, get a hug.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Montreal punk band Twenty2, sewn up inside a doll. 22 stitches, 22 songs. Open him up.">
+<meta name="theme-color" content="#060809">
+<link rel="icon" href="img/c-hug.webp">
+<link rel="preload" href="fonts/schibsted.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<canvas id="view" aria-label="A stitched blue devil doll lying on a steel table"></canvas>
+
+<main id="start">
+  <h1><img src="img/logo.webp" width="1066" height="428" alt="Twenty2"></h1>
+  <p class="lead">Punk band from Montréal. Died in 2007, got better, died again on November 22, 2024.</p>
+  <p>All 22 songs are still in there. One behind every stitch.</p>
+  <div class="row"><button class="btn" id="open">Open him up</button><button class="btn plain" id="quiet">Without sound</button></div>
+  <label><input type="checkbox" id="calm"> Less shaking, no flashes</label>
+</main>
+
+<section class="cap" id="cap" aria-live="polite"></section>
+<button class="btn hold" id="hold" hidden>Hold to bring him back</button>
+
+<div class="hud" id="hud" hidden>
+  <p id="song" aria-live="polite"></p>
+  <button id="cutit" class="mini">Cut the next stitch</button>
+  <button id="mute" class="mini">Mute</button>
+  <div class="thread"><canvas id="line" aria-hidden="true"></canvas><div id="bar" role="group" aria-label="The 22 songs"></div></div>
+</div>
+
+<section class="end" id="end" hidden>
+  <div class="in">
+    <h2>He'll be fine.</h2>
+    <p class="lead">The songs are out. You can still poke him.</p>
+    <p><a class="btn" href="https://twenty2intl.bandcamp.com/music">Full songs on Bandcamp</a></p>
+    <h3>Take something home</h3>
+    <ul class="goods">
+      <li><a href="https://twenty2intl.bandcamp.com/album/the-dudes-of-hazzard-20-years-remastered"><img src="img/m-dudes.webp" loading="lazy" alt="">The Dudes of Hazzard, 20 years remastered, pink vinyl</a></li>
+      <li><a href="https://twenty2intl.bandcamp.com/album/dismissed"><img src="img/m-dismissed.webp" loading="lazy" alt="">Dismissed, coloured vinyl, CD or digital</a></li>
+      <li><a href="https://popr-records.myshopify.com/products/twenty2-nice-knowin-ya-lp"><img src="img/m-nky.webp" loading="lazy" alt="">Nice Knowin' Ya, yellow vinyl, 100 made</a></li>
+      <li><a href="https://twenty2intl.bandcamp.com/merch/dark-seas-x-t2-t-shirt-free-dismissed-download"><img src="img/m-tee.webp" loading="lazy" alt="">Dark Seas x T2 shirt</a></li>
+    </ul>
+    <h3>Who sewed him</h3>
+    <p class="who">Jon H., Dan Cole, Frank C., Couz, Nick, Jo V., Souk, Dom Cole, Simon Saz, Dave The Rocket, Luke Pabich and Sean Sellers.</p>
+    <figure><img src="img/lastpic.webp" loading="lazy" width="1440" height="809" alt="The band and the whole crowd on stage after the last show"><figcaption>“It was an honour. Thank you.” Last picture of the last show, by Dominic Gendron.</figcaption></figure>
+    <p class="links"><a href="https://twenty2intl.bandcamp.com/">Bandcamp</a> <a href="https://www.instagram.com/twenty2.band/">Instagram</a> <a href="https://www.facebook.com/Twenty2PunkRock/">Facebook</a></p>
+    <p><button class="btn plain" id="again">Sew him up and start over</button></p>
+    <p class="fine">Last show filmed by the band's friends. All music and artwork belong to Twenty2.</p>
+  </div>
+</section>
+
+<video id="last" src="video/last.mp4" playsinline preload="metadata" hidden></video>
+<p class="nogl-msg">This one needs 3D graphics, and this browser has them turned off. The songs are on <a href="https://twenty2intl.bandcamp.com/music">Bandcamp</a>.</p>
+<script src="beats.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
